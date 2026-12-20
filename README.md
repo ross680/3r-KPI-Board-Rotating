@@ -26,6 +26,8 @@ Sheet mode stays the default on purpose. A TV that has never been given a hub ad
 | `?key=` | Google API key for sheet mode. Saved, then removed from the address bar. Overrides the fallback key in `js/settings.js`. |
 | `?sheet=` | Spreadsheet id. Forces sheet mode even if this browser previously saved a hub. |
 | `?mode=sheet` | Forces sheet mode and remembers that choice. |
+| `?tv=left` / `?tv=right` | Two TVs side by side. `left` shows the company score slides, `right` shows the people slides. The groups are `TV_GROUPS` in `js/settings.js`. With no `tv`, every slide shows, as before. |
+| `?slides=goal,lb` | Shows only the slides named, by key. Overrides `tv`. |
 
 Hashes:
 
@@ -45,6 +47,19 @@ The browser remembers:
 | `3r-kpi-theme` | `dark` or `light` |
 | `3r-portal-logo` | Logo images cached from the hub |
 | `3r-board-cache` | Last good snapshot, so a TV can keep showing numbers while it reconnects |
+
+## Office boards
+
+`boards.html` is one still screen per office. Each is drawn from one tab of a sheet, so the tab decides what the screen shows.
+
+| Link | Tab | Sheet |
+| --- | --- | --- |
+| `boards.html?b=field` | `Board_Field` | KPI sheet |
+| `boards.html?b=phones` | `Board_Phones` | KPI sheet |
+| `boards.html?b=office` | `Board_Office` | KPI sheet |
+| `boards.html?b=owner&sheet=<id>` | `Board_Owner` | A separate owner sheet. Its id is not kept in this repo. Open the link once with `&sheet=` and the browser remembers it. |
+
+Column A of a board tab says what each row is: `title`, `hero`, `tile`, `table` then `row`, `list` then `item`, `bars` then `bar`, `foot`, or `calc` for helper cells that are never drawn. The full column list is at the top of `js/boards.js`. The screen re-reads its tab every 5 minutes and reloads at 3:30 AM.
 
 ## When the numbers refresh
 

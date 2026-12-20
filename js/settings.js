@@ -255,6 +255,13 @@
   // Tab names must match the sheet exactly. "Automation Estimates" has no leading space.
   var SHEET_TABS = ["Goals","YTD Goals","Pace Goals","Actuals","Leaderboard","Reviews","Google Reviews","Announcements","Team Spotlight","Contest","Races","Flips","Memberships","Review Tracker","Call Back Record","Install Record","ST Jobs","ST Estimates","ST Techs","ST Timesheets","ST Appointments","ST Memberships","MP Reviews","ST Reviews","Labor Pct","ST Callbacks","ST Customers","Install Board","Call Center","Automation Jobs","Automation Estimates","Weather","Board_Config","Board_Techs","Board_Updates"];
 
+  // Two TVs side by side on the shop wall. Open one with ?tv=left and the other with ?tv=right.
+  // left = company score (slow facts), right = people (boards and recognition).
+  var TV_GROUPS = {
+    left:  ["goal","calls","calls2","trend","ytd","leads","mem","rv","wx","ann"],
+    right: ["all","svcboard","instboard","bigticket","lb","sales","stats","spot","celebrate","flips","contest","unpaid"]
+  };
+
   function defaultCfg() {
     return {
       sheetId: DEFAULT_SHEET, rotateSec: 15, boardPeriod: "mtd", spotMode:"rotate", coSource:"auto",
@@ -282,6 +289,7 @@
     BONUS_SHEET: BONUS_SHEET, BONUS_TAB: BONUS_TAB, GOOGLE_SNAPSHOT: GOOGLE_SNAPSHOT,
     HIDDEN_TECHS: HIDDEN_TECHS, PACE_GOALS: PACE_GOALS,
     LOGO_FILE: LOGO_FILE, LOGO_PDF: LOGO_PDF, PHOTO_FOLDER: PHOTO_FOLDER,
+    TV_GROUPS: TV_GROUPS,
     SHEET_TABS: SHEET_TABS, defaultCfg: defaultCfg
   };
 });

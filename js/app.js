@@ -103,7 +103,24 @@ let slideTimer=null;
 const WX = c => { c=+c; if(c===0) return ["☀️","Clear"]; if(c<=2) return ["🌤️","Partly cloudy"]; if(c===3) return ["☁️","Cloudy"]; if(c===45||c===48) return ["🌫️","Fog"];
   if(c>=51&&c<=57) return ["🌦️","Drizzle"]; if((c>=61&&c<=67)||(c>=80&&c<=82)) return ["🌧️","Rain"]; if((c>=71&&c<=77)||c===85||c===86) return ["🌨️","Snow"]; if(c>=95) return ["⛈️","Thunderstorms"]; return ["🌡️","—"]; };
 const dayName = iso => { const today=Sc.nyYMD(Sc.nyNow()); if(iso===today) return "Today"; if(iso===Sc.nyYMD(Sc.addNyDays(Sc.nyNow(),1))) return "Tomorrow"; const d=new Date(iso+"T12:00:00Z"); return d.toLocaleDateString("en-US",{weekday:"short", timeZone:"UTC"}); };
+// Per-TV slide sets. ?tv=left or ?tv=right picks a group from TV_GROUPS in js/settings.js;
+// ?slides=goal,lb picks exact slides. No parameter keeps every slide, so existing TVs do not change.
+function tvSlideFilter(){
+  try{
+    const q=new URLSearchParams(location.search);
+    const only=String(q.get("slides")||"").split(",").map(x=>x.trim()).filter(Boolean);
+    if (only.length) return only;
+    const g=(SETTINGS.TV_GROUPS||{})[String(q.get("tv")||"").trim().toLowerCase()];
+    return (g && g.length) ? g : null;
+  }catch(e){ return null; }
+}
 function activeSlides(){
+  const all=allActiveSlides();
+  const f=tvSlideFilter(); if (!f) return all;
+  const out=all.filter(s=>f.indexOf(s.k)>=0);
+  return out.length ? out : all;
+}
+function allActiveSlides(){
   const out=[]; const on=S.cfg.slides||{}; const snap=S.snap; const ok=k=>on[k]!==false;
   if (ok("goal")) out.push({k:"goal"});
   try {
